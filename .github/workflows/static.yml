@@ -21,6 +21,13 @@ jobs:
           mkdir _site
           tar -xzf site.tar.gz -C _site
           test -s _site/index.html
+      - name: Add playable portfolio projects
+        run: |
+          sha256sum --check site-demos.sha256
+          tar -xzf site-demos.tar.gz --no-same-owner -C _site
+          test -s _site/demos/discform-2000/index.html
+          test -s _site/demos/monster-laundromat/index.html
+          test -s _site/demos/domain-expansion/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
